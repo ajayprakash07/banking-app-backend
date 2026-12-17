@@ -1,5 +1,6 @@
 import express, { type NextFunction, type Request, type Response } from "express";
 import { prisma } from "./db.js";
+import utilRoutesFunction from "./routes/util.routes.js"
 
 const app = express();
 
@@ -267,5 +268,8 @@ app.get("/health", async (req: Request, res: Response) => {
 
   return res.status(httpCode).type("html").send(html);
 });
+
+
+app.use("/api/backend/util",utilRoutesFunction);
 
 export { app };
